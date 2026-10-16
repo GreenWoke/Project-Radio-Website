@@ -1,4 +1,3 @@
-
 body {
   background: url("/radio/dogstar-assets/amer-football-2000.webp") no-repeat center center fixed;
   background-size: cover;
@@ -15,7 +14,7 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), rgba(255, 255, 255, 0.1));
+  background: linear-gradient(to bottom, rgba(13, 20, 11, 0.918), rgba(36, 46, 37, 0.274));
   z-index: -1;
 }
 .page-wrapper {
@@ -65,7 +64,6 @@ body::before {
   background: rgba(0,95,0,0.65);
   color: white;
 }
-/* Big dramatic star wrapper */
 .dog-bg {
   width: 400px;
   height: 431px;
