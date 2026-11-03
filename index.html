@@ -51,7 +51,7 @@
       top: 0;
       left: 0;
       height: 100vh;
-      background: url("vanav.png") bottom center no-repeat, rgb(46, 56, 34);
+      background: url("vanav.png") bottom center no-repeat, #323D25;
       background-size: contain, cover;
       border-right: 5px solid #3e4f22;
       padding: 0;
@@ -183,31 +183,6 @@ a:hover {
       transition: all 0.3s ease;
       text-shadow: 1px 3px 1px black;      
     }
-    
-    .uplink-box:hover .profile-image {
-      animation: neonGlow 2s infinite alternate;
-    }
-
-    @keyframes neonGlow {
-      0% { box-shadow: 0 0 15px #8bc34a; }
-      50% { box-shadow: 0 0 25px #cddc39; }
-      100% { box-shadow: 0 0 15px #8bc34a; }
-    }
-
-    .uplink-text h2:hover {
-      animation: flicker 1s infinite;
-    }
-
-    @keyframes flicker {
-      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
-        opacity: 1;
-        text-shadow: 0 0 2px currentColor, 0 0 10px currentColor;
-      }
-      20%, 24%, 55% {
-        opacity: 0.4;
-        text-shadow: none;
-      }
-    }
 
     .uplink-text p {
       margin: 0;
@@ -238,8 +213,6 @@ a:hover {
       0% { opacity: 0; transform: translateY(20px); }
       100% { opacity: 1; transform: translateY(0); }
     }
-
-
     /* --- POPUP --- */
     .discord-popup {
       position: fixed;
@@ -502,7 +475,7 @@ a:hover {
       
       <section class="xp-window full-width-box">
         <div class="xp-body section-content">          
-          <p>Want to shape the signal with us? Join our Discord to connect with fellow creators, share your work, contribute ideas, or just vibe with the PROJECT RADIO community. We’re building this together, frequency by frequency.</p>
+          <p><mark>Want to shape the signal with us?</mark> Join our Discord to connect with fellow creators, share your work, contribute ideas, or just vibe with the PROJECT RADIO community. We’re building this together, frequency by frequency.</p>
         </div>
       </section>
 

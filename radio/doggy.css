@@ -1,6 +1,5 @@
-
 body {
-  background: url("amer-football-2000.webp") no-repeat center center fixed;
+  background: url("/radio/dogstar-assets/amer-football-2000.webp") no-repeat center center fixed;
   background-size: cover;
   color: #eee;
   font-family: 'Rock Salt', cursive;
@@ -15,7 +14,7 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), rgba(255, 255, 255, 0.1));
+  background: linear-gradient(to bottom, rgba(13, 20, 11, 0.918), rgba(36, 46, 37, 0.274));
   z-index: -1;
 }
 .page-wrapper {
@@ -65,7 +64,6 @@ body::before {
   background: rgba(0,95,0,0.65);
   color: white;
 }
-/* Big dramatic star wrapper */
 .dog-bg {
   width: 400px;
   height: 431px;
@@ -77,8 +75,8 @@ body::before {
 .radio-player {
   width: 100%;
   height: 100%;
-  margin-left:30px;
-  background-image: url("dogstarlogo.png");
+  margin:30px;
+  background-image: url("/radio/dogstar-assets/dogstarlogo.png");
   background-repeat: no-repeat;
   background-size: contain;
   display: flex;
@@ -87,17 +85,21 @@ body::before {
   align-items: center;
   text-align: center;
 }
+.player-title-bottom {
+  transform: translate(120px, 80px);
+  rotate: -39deg;
+}
 audio {
   width: 100%;
   outline: none;
   border-radius: 10px;
   margin-bottom: 10px;
 }
-
 button {
   /*background-image: url("/radio/dogstar-assets/placeholder-play.png");*/
   color: rgb(253, 101, 0);
   border: none;
+  border-radius: 10px;
   padding: 16px;
   background: rgba(67, 95, 40, 0.78);
   transition-duration: 0.2s;
@@ -113,7 +115,10 @@ button:hover{
   -webkit-appearance: none; /*this overrides the default look*/
   appearance: none;
   outline: none;
+  border-radius: 10px;
+  width: 90%;
   background: rgba(67, 95, 40, 0.78);
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.75);
   transition-duration: 0.2s;
 }
 /*handle thumb thingy*/
@@ -152,7 +157,7 @@ button:hover{
   padding: 0px 10px;
   min-height: 120px;
 
-  background-image: url("bg-trees-transparent.png");
+  background-image: url("/radio/dogstar-assets/bg-trees-transparent.png");
   background-repeat: repeat-x;
   background-position: bottom;
   background-size: auto 180px;
