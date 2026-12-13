@@ -118,197 +118,205 @@ body > * {
   margin: 0 auto 0.5rem auto;
   filter: grayscale(100%) brightness(0.85);
 }
-
-/* ===== MAIN CONTENT ===== */
+/* ===== MAIN ===== */
 .main-content {
+  width: calc(100% - 220px);
+  min-width: 0;
   margin-left: 220px;
   padding: 24px;
-  flex: 1;
 
-  max-width: 1100px;
-  margin-right: auto;
-  margin-left: calc(220px + (100vw - 220px - 1100px) / 2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-@media (max-width: 1400px) {
-  .main-content {
-    margin-left: 220px;
-    margin-right: 0;
-    max-width: none;
+.main-content > * {
+  width: 100%;
+  max-width: 900px;
+}
+
+
+/* XP Window */
+.xp-window {
+  background: rgba(50,50,50,0.85);
+  border: 2px solid #8bbb8c;
+  margin-bottom: 24px;
+}
+
+.xp-titlebar {
+  background: linear-gradient(#8bbb8c, #364b37);
+  padding:6px;
+  border-bottom:2px solid #364b37;
+  text-align:center;
+}
+
+.title-text { font-size:13px; color:#fcfbf9; }
+
+.xp-body { padding:14px; font-size:11px; line-height:1.9; color:#f0f0f0;  font-size: 0.75rem;
+ }
+
+/* ===== CARD CAROUSEL ===== */
+.carousel-wrapper {
+  overflow: hidden;
+  padding: 16px 0;
+}
+
+.carousel-track {
+  display: flex;
+  width: max-content;
+  animation: scroll 15s linear infinite;
+  cursor: grab;
+}
+
+.carousel-track:active {
+  cursor: grabbing;
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.carousel-inner {
+  display: flex;
+  gap: 16px;
+}
+
+.card {
+  flex: 0 0 140px;
+  min-width:140px;
+  height:200px;
+  border:2px solid #364b37;
+  border-radius:12px;
+  box-shadow:0 6px 16px rgba(0,0,0,0.5);
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  color:#fff;
+  text-decoration:none;
+  position:relative;
+  overflow:hidden;
+  transition: transform 0.2s;
+  background-size: cover;
+  background-position: center;
+  -webkit-user-drag: none;
+}
+
+.card img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+@media (min-width: 600px) {
+  .card {
+    flex: 0 0 180px;
+    min-width:180px;
+    height:260px;
+  }
+  .carousel-inner { gap: 20px; }
+}
+
+@media (min-width: 900px) {
+  .card {
+    flex: 0 0 200px;
+    min-width:200px;
+    height:280px;
   }
 }
 
-/* ===== PAGE HEADER ===== */
-.page-title {
-  font-size: 18px;
-  margin-bottom: 14px;
-  border-bottom: 3px solid #9f986a;
-  padding-bottom: 8px;
+.card:hover { transform: translateY(-8px) scale(1.05); }
+
+/* Overlay for readability */
+.card::before {
+  content:"";
+  position:absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: linear-gradient(to top, rgba(0,0,0,0.6) 40%, rgba(0,0,0,0) 100%);
+  z-index:0;
 }
 
-/* ===== INFOBOX ===== */
-.infobox {
-  float: right;
-  width: 380px;
-  background: #2b2a23;
-  border: 3px solid #9f986a;
-  margin: 0 0 18px 18px;
-  font-size: 0.85rem;
-  color: #f5f5f5;
-  font-family: 'eurostile', monospace;
+.card-info {
+  margin:12px;
+  text-align:center;
+  position:relative;
+  z-index:1;
 }
 
-.status-banner {
-  text-align: center;
-  font-size: 10px;
-  padding: 6px;
-  border-bottom: 3px solid #9f986a;
-  font-family: 'press start 2p', monospace;
+.card-info strong { display:block; font-size:13px; margin-bottom:4px; color:#ffe680; }
+.card-info p { font-size:10px; margin:0; color:#e0e0e0; }
+
+/* ===== DIRECTORY TOGGLE ===== */
+.directory-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
 }
 
-.status-active {
-  background: linear-gradient(#5a7c5a, #3a593a);
-  color: #f5f5f5;
-}
-
-.infobox-header {
-  background: linear-gradient(#44423c, #5a584e);
-  text-align: center;
-  padding: 10px;
-  border-bottom: 3px solid #9f986a;
-  font-size: 13px;
-  color: #ffe680;
-  font-family: 'press start 2p', monospace;
-}
-
-.infobox img {
-  width: 100%;
-  display: block;
-  border-bottom: 3px solid #9f986a;
-}
-
-.infobox table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.infobox td {
-  padding: 10px;
-  border-bottom: 1px solid #66614d;
-}
-
-.infobox td.label {
-  font-weight: bold;
-  width: 38%;
-  color: #ffe680;
-}
-
-/* ===== ROLE TAGS ===== */
-.role {
-  display: inline-block;
+.directory-toggle {
+  background: linear-gradient(#8bbb8c, #364b37);
+  border: 2px solid #364b37;
+  padding: 8px 12px;
   font-size: 9px;
-  padding: 3px 7px;
-  margin-left: 6px;
-  border: 1px solid #f5f5f5;
-  color: #1c1c1c;
-  background: linear-gradient(#ffd966, #e5c95c);
+  font-family: 'Press Start 2P', monospace;
+  color: #ffffff;
+  cursor: pointer;
+  border-radius: 4px;
+  text-shadow: 1px 1px 0 #020202;
+}
+.directory-toggle:hover { 
+  background: linear-gradient(#364b37, #364b37); 
 }
 
-.role.leader {
-  background: linear-gradient(#f0e39a, #d6c96e);
-  font-weight: bold;
+.directory-section { display: none; margin-bottom:16px; }
+.directory-section.show { display: block; }
+.directory-section h3 {
+  font-size:11px;
+  margin-bottom:6px;
+  border-bottom:2px solid #9f986a;
+  padding-bottom:4px;
+  color:#fff8c8;
+}
+.directory-links { columns: 2; column-gap: 22px; }
+.directory-links a { display:block; font-size:10px; color:#f5f5f5; text-decoration:none; margin-bottom:6px; }
+.directory-links a:hover { text-decoration:underline; }
+
+@media (min-width: 600px) {
+  .directory-links { columns: 3; }
 }
 
-.role.friend {
-  background: linear-gradient(#8fc1e3, #5aa3c0);
+.footer {
+  font-size: 0.65rem;
+  color: #9aab7f;
+  text-align: center;
+  padding: 1rem;
+  background: rgba(110, 130, 70, 0.9);
+  border: 2px solid #26431e;
+  border-radius: 6px;
+  box-shadow: 2px 2px 5px #0f120c;
 }
 
-/* ===== SECTIONS ===== */
-.section {
-  margin-bottom: 22px;
-}
 
-.section h2 {
-  font-size: 14px;
-  border-bottom: 2px solid #9f986a;
-  padding-bottom: 6px;
-}
 
-.section p {
-  font-size: 12px;
-  line-height: 2;
-  color: #f5f5f5;
-  font-family: 'eurostile', monospace;
-  font-size: 0.85rem;
-}
-
-/* ===== MOBILE ===== */
-@media (max-width: 768px) {
-  .main-content {
-    margin-left: 220px;
-    padding: 14px;
-  }
-
-  .infobox {
-    float: none;
-    width: 100%;
-    margin: 0 0 20px 0;
-  }
-}
-
-@media (max-width: 480px) {
-  .section p {
-    font-size: 11px;
-    line-height: 1.8;
-  }
-}
 </style>
 </head>
-
 <body>
 
 <div class="container">
 
-<!-- SIDEBAR -->
 <aside class="sidebar">
-  <a href="https://projectradio.org">
-    <img src="https://projectradio.org/projectR-ver1.0.png" class="sidebar-logo">
-  </a>
-  <nav>
-        <a href="https://projectradio.org/Projectpedia/glossary.html">Projectpedia</a>
+  <a href="https://projectradio.org/"><img src="https://projectradio.org/projectR-ver1.0.png" class="sidebar-logo"></a>
+      <nav>
         <a href="#">Artist Uplink</a>
-        <a href="https://projectradio.org/radio/tuner">Radio Tuner</a>
-        <a href="https://projectradio.org/Articles/uplink">Article Uplink</a>
-        <a href="https://projectradio.org/downloads_page.html">Downloads</a>
+        <a href="radio/tuner.html">Radio Tuner</a>
+        <a href="https://ko-fi.com/projectradio">Donate</a>
+        <a href="downloads_page.html">Downloads</a>
+        <a href="submit.html">Submit Music</a>
         <a href="https://discord.gg/qUFrxKxchg">Discord</a>
-  </nav>
-</aside>
-
-<!-- MAIN -->
-<main class="main-content">
-
-<h1 class="page-title">Naomi</h1>
-
-<aside class="infobox">
-  <div class="status-banner status-active">STATUS: ACTIVE</div>
-  <div class="infobox-header"><strong>Naomi Kowalska</strong></div>
-  <img src="https://projectradio.org/Projectpedia/Art/refcard-Naomi.png" alt="Naomi portrait">
-  <table>
-    <tr><td class="label">Name</td><td>Naomi Kowalska</td></tr>
-    <tr><td class="label">DOB</td><td>Unknown</td></tr>
-    <tr><td class="label">Species</td><td>Mutant</td></tr>
-    <tr><td class="label">Height</td><td>5.4 ft</td></tr>
-    <tr><td class="label">Gender</td><td>Female</td></tr>
-    <tr>
-      <td class="label">Affiliation</td>
-      <td>
-        Project Radio <span class="role friend">AGENT</span><br>
-        Vandal <span class="role friend">FRIEND</span><br>
-        Lusus Naturae <span class="role">FORMER</span><br>
-        Rosemary <span class="role friend">FRIEND</span>
-      </td>
-    </tr>
-  </table>
+      </nav>
 </aside>
 
 <section class="section">
