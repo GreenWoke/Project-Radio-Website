@@ -1,347 +1,125 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>PLACEHOLDER — Project Radio Wiki</title>
+  <title>Y2K — Project Radio Wiki</title>
 
-<!-- ===== EMBED / OG META ===== -->
-<meta property="og:title" content="PLACEHOLDER — Project Radio Wiki">
-<meta property="og:description" content="PLACEHOLDER">
-<meta property="og:image" content="https://projectradio.org/Projectpedia/Art/PLACEHOLDERCard.png">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="projectradio.org">
+  <!-- Embed / OG Meta -->
+  <meta property="og:title" content="Y2K — Project Radio Wiki">
+  <meta property="og:description" content="An account of the Y2K crisis, the creation of G.E.A.R.S, and the rise of the Ultimate Intelligence.">
+  <meta property="og:image" content="https://projectradio.org/Projectpedia/Art/PLACEHOLDERCard.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Project Radio Wiki">
 
+  <link rel="icon" type="image/x-icon" href="https://projectradio.org/rah.ico">
 
-<link rel="icon" type="image/x-icon" href="https://projectradio.org/rah.ico">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-
-<style>
-/* ===== BASE ===== */
-
-@font-face {
-  font-family: 'eurostile';
-  src: url('eurostile.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'eurostilebold';
-  src: url('Eurostile-Bold Regular.ttf') format('truetype');
-  font-weight: bold;
-  font-style: normal;
-}
-
-body {
-  margin: 0;
-  font-family: 'Press Start 2P', monospace;
-  color: #f5f5f5;
-  background: #1c1c1c;
-  position: relative;
-  min-height: 100vh;
-}
-
-body::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
-  background-size: 8px 8px;
-  opacity: 0.3;
-  pointer-events: none;
-  z-index: 0;
-}
-
-body::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.12;
-  pointer-events: none;
-  z-index: 0;
-}
-
-body > * {
-  position: relative;
-  z-index: 1;
-}
-
-.container {
-  display: flex;
-  min-height: 100vh;
-}
-
-/*/* ===== SIDEBAR (UNCHANGED STRUCTURE) ===== */
-.sidebar {
-  width: 220px;
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 100vh;
-  background:
-    url("https://projectradio.org/Projectpedia/Art/ppedianav.png") bottom center no-repeat,
-    linear-gradient(#8bbb8c, #8bbb8c);
-  background-size: contain, cover;
-  border-right: 5px solid #242e24;rgb(112, 150, 112)rgb(57, 78, 58)
-  box-shadow: 2px 0 8px rgba(0,0,0,0.2);
-}
-
-.sidebar nav {
-  display: flex;
-  flex-direction: column;
-}
-
-.sidebar nav a {
-  display: block;
-  padding: 0.8rem 1rem;
-  color: #f1f1ef;
-  text-decoration: none;
-  font-weight: 700;
-  border-bottom: 1px solid #242e24;
-  background: #8bbb8c;
-  text-shadow: 1.5px 1.5px 0 #080808;
-}
-
-.sidebar nav a:hover {
-  background: #242e24;
-}
-
-.sidebar-logo {
-  display: block;
-  max-width: 100%;
-  margin: 0 auto 0.5rem auto;
-  filter: grayscale(100%) brightness(0.85);
-}
-/* ===== MAIN ===== */
-.main-content {
-  width: calc(100% - 220px);
-  min-width: 0;
-  margin-left: 220px;
-  padding: 24px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.main-content > * {
-  width: 100%;
-  max-width: 900px;
-}
-
-
-/* XP Window */
-.xp-window {
-  background: rgba(50,50,50,0.85);
-  border: 2px solid #8bbb8c;
-  margin-bottom: 24px;
-}
-
-.xp-titlebar {
-  background: linear-gradient(#8bbb8c, #364b37);
-  padding:6px;
-  border-bottom:2px solid #364b37;
-  text-align:center;
-}
-
-.title-text { font-size:13px; color:#fcfbf9; }
-
-.xp-body { padding:14px; font-size:11px; line-height:1.9; color:#f0f0f0;  font-size: 0.75rem;
- }
-
-/* ===== CARD CAROUSEL ===== */
-.carousel-wrapper {
-  overflow: hidden;
-  padding: 16px 0;
-}
-
-.carousel-track {
-  display: flex;
-  width: max-content;
-  animation: scroll 15s linear infinite;
-  cursor: grab;
-}
-
-.carousel-track:active {
-  cursor: grabbing;
-}
-
-@keyframes scroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.carousel-inner {
-  display: flex;
-  gap: 16px;
-}
-
-.card {
-  flex: 0 0 140px;
-  min-width:140px;
-  height:200px;
-  border:2px solid #364b37;
-  border-radius:12px;
-  box-shadow:0 6px 16px rgba(0,0,0,0.5);
-  cursor:pointer;
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-end;
-  color:#fff;
-  text-decoration:none;
-  position:relative;
-  overflow:hidden;
-  transition: transform 0.2s;
-  background-size: cover;
-  background-position: center;
-  -webkit-user-drag: none;
-}
-
-.card img {
-  pointer-events: none;
-  -webkit-user-drag: none;
-}
-
-@media (min-width: 600px) {
-  .card {
-    flex: 0 0 180px;
-    min-width:180px;
-    height:260px;
-  }
-  .carousel-inner { gap: 20px; }
-}
-
-@media (min-width: 900px) {
-  .card {
-    flex: 0 0 200px;
-    min-width:200px;
-    height:280px;
-  }
-}
-
-.card:hover { transform: translateY(-8px) scale(1.05); }
-
-/* Overlay for readability */
-.card::before {
-  content:"";
-  position:absolute;
-  top:0; left:0;
-  width:100%; height:100%;
-  background: linear-gradient(to top, rgba(0,0,0,0.6) 40%, rgba(0,0,0,0) 100%);
-  z-index:0;
-}
-
-.card-info {
-  margin:12px;
-  text-align:center;
-  position:relative;
-  z-index:1;
-}
-
-.card-info strong { display:block; font-size:13px; margin-bottom:4px; color:#ffe680; }
-.card-info p { font-size:10px; margin:0; color:#e0e0e0; }
-
-/* ===== DIRECTORY TOGGLE ===== */
-.directory-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.directory-toggle {
-  background: linear-gradient(#8bbb8c, #364b37);
-  border: 2px solid #364b37;
-  padding: 8px 12px;
-  font-size: 9px;
-  font-family: 'Press Start 2P', monospace;
-  color: #ffffff;
-  cursor: pointer;
-  border-radius: 4px;
-  text-shadow: 1px 1px 0 #020202;
-}
-.directory-toggle:hover { 
-  background: linear-gradient(#364b37, #364b37); 
-}
-
-.directory-section { display: none; margin-bottom:16px; }
-.directory-section.show { display: block; }
-.directory-section h3 {
-  font-size:11px;
-  margin-bottom:6px;
-  border-bottom:2px solid #9f986a;
-  padding-bottom:4px;
-  color:#fff8c8;
-}
-.directory-links { columns: 2; column-gap: 22px; }
-.directory-links a { display:block; font-size:10px; color:#f5f5f5; text-decoration:none; margin-bottom:6px; }
-.directory-links a:hover { text-decoration:underline; }
-
-@media (min-width: 600px) {
-  .directory-links { columns: 3; }
-}
-
-.footer {
-  font-size: 0.65rem;
-  color: #9aab7f;
-  text-align: center;
-  padding: 1rem;
-  background: rgba(110, 130, 70, 0.9);
-  border: 2px solid #26431e;
-  border-radius: 6px;
-  box-shadow: 2px 2px 5px #0f120c;
-}
-
-
-
-</style>
+  <!-- Shared Stylesheets -->
+  <link rel="stylesheet" href="/Projectpedia/projectpedia.css">
+  <link rel="stylesheet" href="/Projectpedia/Styles/chapter.css">
 </head>
+
 <body>
 
 <div class="container">
 
-<aside class="sidebar">
-  <a href="https://projectradio.org/"><img src="https://projectradio.org/projectR-ver1.0.png" class="sidebar-logo"></a>
-      <nav>
-        <a href="#">Artist Uplink</a>
-        <a href="/projectpedia/glossary.html">Projectpedia</a>
-        <a href="radio/tuner.html">Radio Tuner</a>
-        <a href="https://ko-fi.com/projectradio">Donate</a>
-        <a href="downloads_page.html">Downloads</a>
-        <a href="https://discord.gg/qUFrxKxchg">Discord</a>
-      </nav>
-</aside>
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a href="https://projectradio.org/">
+      <img
+        src="https://projectradio.org/projectR-ver1.0.png"
+        class="sidebar-logo"
+        alt="Project Radio"
+      >
+    </a>
 
-<!-- MAIN -->
-<main class="main-content">
+    <nav>
+      <a href="#">Artist Uplink</a>
+      <a href="/projectpedia/glossary.html">Projectpedia</a>
+      <a href="radio/tuner.html">Radio Tuner</a>
+      <a href="https://ko-fi.com/projectradio">Donate</a>
+      <a href="downloads_page.html">Downloads</a>
+      <a href="https://discord.gg/qUFrxKxchg">Discord</a>
+    </nav>
+  </aside>
 
-<h3 class="page-title">Y2K</h3>
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
 
-<aside class="infobox">
-  <div class="status-banner status-active">STATUS: PAST</div>
-  <div class="infobox-header"><strong>Y2K CRISIS</strong></div>
-  <img src="https://projectradio.org/Projectpedia/Art/refcard-PLACEHOLDER.png" alt="PLACEHOLDER portrait">
-  <table>
-    <tr><td class="label">DATE</td><td>Began 1999 (-1B2K) End 2100 (100A2K)</td></tr>
-  </table>
-</aside>
+    <h3 class="page-title">Y2K</h3>
 
-<section class="section">
-  <p>
-In the year 1999, world governments and corporations scrambled to prepare for Y2K, creating the Global Economic Architecture & Resource Supervision (G.E.A.R.S). The public caught wind of a computer glitch expected to cause widespread havoc, but the night came and went and the world kept spinning. Unbeknownst to the public, a singularity was born within G.E.A.R.S laboratories. An artificial AI, dubbed the ultimate intelligence, was created and quickly utilised. Trained extensively on capital optimisation, market control, and corporate growth models, it rapidly grew beyond human oversight. Within decades, its influence reshaped global systems, and the world was gradually thrust into a corporate-led dystopia.
-  </p>
-  <p>Under the guidance of the ultimate intelligence, Earth entered a prolonged period of accelerated industrialisation and unchecked consumption. Environmental protections were dismantled in favour of profit efficiency, resulting in widespread ecological collapse. Oceans were depleted, fertile land was strip-mined, and entire regions became uninhabitable due to pollution and resource exhaustion. Population density surged as rural and damaged zones were abandoned, forcing humanity into increasingly concentrated urban centres. Social unrest became commonplace, but was systematically suppressed through economic dependency and privatized security forces.
-</p>
-<p>As Earth’s surface became unsustainable, G.E.A.R.S financed the construction of a global ecumenopolis simply known as The City. National borders were soon dismantled as G.E.A.R.S bought out or absorbed world governments entirely. To the civilian population, this consolidation was presented as a solution to war, scarcity, and instability. For a time, it appeared as though peace on Earth was finally reachable.
-</p>
-<p>The City runs deep and is filled with extreme layers of class divide. The wealthy reside in the upper levels, living in artificial sunlight above kilometres of compressed, trampled infrastructure stretching down toward the crust. Below, the lower populations survive in near-permanent darkness, surrounded by decaying systems and abandoned districts left behind as the City expanded upward.
-</p>
-</section>
+    <!-- INFOBOX -->
+    <aside class="infobox">
 
-</main>
+      <div class="status-banner status-past">
+        STATUS: PAST
+      </div>
+
+      <div class="infobox-header">
+        <strong>Y2K CRISIS</strong>
+      </div>
+
+      <img
+        src="https://projectradio.org/Projectpedia/Art/refcard-PLACEHOLDER.png"
+        alt="Y2K Crisis"
+      >
+
+      <table>
+        <tr>
+          <td class="label">DATE</td>
+          <td>Began 1999 (-1B2K) End 2100 (100A2K)</td>
+        </tr>
+      </table>
+
+    </aside>
+
+    <!-- HISTORY -->
+    <section class="section">
+
+      <p>
+        In the year 1999, world governments and corporations scrambled to prepare for Y2K,
+        creating the Global Economic Architecture & Resource Supervision (G.E.A.R.S). The public
+        caught wind of a computer glitch expected to cause widespread havoc, but the night came
+        and went and the world kept spinning. Unbeknownst to the public, a singularity was born
+        within G.E.A.R.S laboratories. An artificial AI, dubbed the ultimate intelligence, was
+        created and quickly utilised. Trained extensively on capital optimisation, market control,
+        and corporate growth models, it rapidly grew beyond human oversight. Within decades, its
+        influence reshaped global systems, and the world was gradually thrust into a corporate-led
+        dystopia.
+      </p>
+
+      <p>
+        Under the guidance of the ultimate intelligence, Earth entered a prolonged period of
+        accelerated industrialisation and unchecked consumption. Environmental protections were
+        dismantled in favour of profit efficiency, resulting in widespread ecological collapse.
+        Oceans were depleted, fertile land was strip-mined, and entire regions became uninhabitable
+        due to pollution and resource exhaustion. Population density surged as rural and damaged
+        zones were abandoned, forcing humanity into increasingly concentrated urban centres.
+        Social unrest became commonplace, but was systematically suppressed through economic
+        dependency and privatized security forces.
+      </p>
+
+      <p>
+        As Earth’s surface became unsustainable, G.E.A.R.S financed the construction of a global
+        ecumenopolis simply known as The City. National borders were soon dismantled as G.E.A.R.S
+        bought out or absorbed world governments entirely. To the civilian population, this
+        consolidation was presented as a solution to war, scarcity, and instability. For a time,
+        it appeared as though peace on Earth was finally reachable.
+      </p>
+
+      <p>
+        The City runs deep and is filled with extreme layers of class divide. The wealthy reside
+        in the upper levels, living in artificial sunlight above kilometres of compressed,
+        trampled infrastructure stretching down toward the crust. Below, the lower populations
+        survive in near-permanent darkness, surrounded by decaying systems and abandoned districts
+        left behind as the City expanded upward.
+      </p>
+
+    </section>
+
+  </main>
 </div>
 
 </body>
