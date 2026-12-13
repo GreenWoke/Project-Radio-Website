@@ -1,376 +1,174 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Naomi — Project Radio Wiki</title>
+  <title>Vandal — Project Radio Wiki</title>
 
-<!-- ===== EMBED / OG META ===== -->
-<meta property="og:title" content="Naomi — Project Radio Wiki">
-<meta property="og:description" content="Naomi Kowalska is a mutant and agent of Project Radio, friend of Vandal, and former member of Lusus Naturae.">
-<meta property="og:image" content="https://projectradio.org/Projectpedia/Art/refcard-Naomi.png">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Project Radio Wiki">
+  <!-- Embed / OG Meta -->
+  <meta property="og:title" content="Vandal — Project Radio Wiki">
+  <meta property="og:description" content="Vandal is an AI program powered by the Ultimate Intelligence that operates a physical body. They are the leader and founder of Project Radio.">
+  <meta property="og:image" content="https://projectradio.org/Projectpedia/Art/VandalCard.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="projectradio.org">
 
-<link rel="icon" type="image/x-icon" href="https://projectradio.org/rah.ico">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="https://projectradio.org/rah.ico">
 
-<link rel="icon" type="image/x-icon" href="https://projectradio.org/rah.ico">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-
-
-
-<style>
-/* ===== BASE ===== */
-
-@font-face {
-  font-family: 'eurostile';
-  src: url('eurostile.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'eurostilebold';
-  src: url('Eurostile-Bold Regular.ttf') format('truetype');
-  font-weight: bold;
-  font-style: normal;
-}
-
-body {
-  margin: 0;
-  font-family: 'Press Start 2P', monospace;
-  color: #f5f5f5;
-  background: #1c1c1c;
-  position: relative;
-  min-height: 100vh;
-}
-
-body::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
-  background-size: 8px 8px;
-  opacity: 0.3;
-  pointer-events: none;
-  z-index: 0;
-}
-
-body::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.12;
-  pointer-events: none;
-  z-index: 0;
-}
-
-body > * {
-  position: relative;
-  z-index: 1;
-}
-
-.container {
-  display: flex;
-  min-height: 100vh;
-}
-
-/*/* ===== SIDEBAR (UNCHANGED STRUCTURE) ===== */
-.sidebar {
-  width: 220px;
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 100vh;
-  background:
-    url("https://projectradio.org/Projectpedia/Art/ppedianav.png") bottom center no-repeat,
-    linear-gradient(#8bbb8c, #8bbb8c);
-  background-size: contain, cover;
-  border-right: 5px solid #242e24;rgb(112, 150, 112)rgb(57, 78, 58)
-  box-shadow: 2px 0 8px rgba(0,0,0,0.2);
-}
-
-.sidebar nav {
-  display: flex;
-  flex-direction: column;
-}
-
-.sidebar nav a {
-  display: block;
-  padding: 0.8rem 1rem;
-  color: #f1f1ef;
-  text-decoration: none;
-  font-weight: 700;
-  border-bottom: 1px solid #242e24;
-  background: #8bbb8c;
-  text-shadow: 1.5px 1.5px 0 #080808;
-}
-
-.sidebar nav a:hover {
-  background: #242e24;
-}
-
-.sidebar-logo {
-  display: block;
-  max-width: 100%;
-  margin: 0 auto 0.5rem auto;
-  filter: grayscale(100%) brightness(0.85);
-}
-/* ===== MAIN ===== */
-.main-content {
-  width: calc(100% - 220px);
-  min-width: 0;
-  margin-left: 220px;
-  padding: 24px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.main-content > * {
-  width: 100%;
-  max-width: 900px;
-}
-
-
-/* XP Window */
-.xp-window {
-  background: rgba(50,50,50,0.85);
-  border: 2px solid #8bbb8c;
-  margin-bottom: 24px;
-}
-
-.xp-titlebar {
-  background: linear-gradient(#8bbb8c, #364b37);
-  padding:6px;
-  border-bottom:2px solid #364b37;
-  text-align:center;
-}
-
-.title-text { font-size:13px; color:#fcfbf9; }
-
-.xp-body { padding:14px; font-size:11px; line-height:1.9; color:#f0f0f0;  font-size: 0.75rem;
- }
-
-/* ===== CARD CAROUSEL ===== */
-.carousel-wrapper {
-  overflow: hidden;
-  padding: 16px 0;
-}
-
-.carousel-track {
-  display: flex;
-  width: max-content;
-  animation: scroll 15s linear infinite;
-  cursor: grab;
-}
-
-.carousel-track:active {
-  cursor: grabbing;
-}
-
-@keyframes scroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.carousel-inner {
-  display: flex;
-  gap: 16px;
-}
-
-.card {
-  flex: 0 0 140px;
-  min-width:140px;
-  height:200px;
-  border:2px solid #364b37;
-  border-radius:12px;
-  box-shadow:0 6px 16px rgba(0,0,0,0.5);
-  cursor:pointer;
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-end;
-  color:#fff;
-  text-decoration:none;
-  position:relative;
-  overflow:hidden;
-  transition: transform 0.2s;
-  background-size: cover;
-  background-position: center;
-  -webkit-user-drag: none;
-}
-
-.card img {
-  pointer-events: none;
-  -webkit-user-drag: none;
-}
-
-@media (min-width: 600px) {
-  .card {
-    flex: 0 0 180px;
-    min-width:180px;
-    height:260px;
-  }
-  .carousel-inner { gap: 20px; }
-}
-
-@media (min-width: 900px) {
-  .card {
-    flex: 0 0 200px;
-    min-width:200px;
-    height:280px;
-  }
-}
-
-.card:hover { transform: translateY(-8px) scale(1.05); }
-
-/* Overlay for readability */
-.card::before {
-  content:"";
-  position:absolute;
-  top:0; left:0;
-  width:100%; height:100%;
-  background: linear-gradient(to top, rgba(0,0,0,0.6) 40%, rgba(0,0,0,0) 100%);
-  z-index:0;
-}
-
-.card-info {
-  margin:12px;
-  text-align:center;
-  position:relative;
-  z-index:1;
-}
-
-.card-info strong { display:block; font-size:13px; margin-bottom:4px; color:#ffe680; }
-.card-info p { font-size:10px; margin:0; color:#e0e0e0; }
-
-/* ===== DIRECTORY TOGGLE ===== */
-.directory-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.directory-toggle {
-  background: linear-gradient(#8bbb8c, #364b37);
-  border: 2px solid #364b37;
-  padding: 8px 12px;
-  font-size: 9px;
-  font-family: 'Press Start 2P', monospace;
-  color: #ffffff;
-  cursor: pointer;
-  border-radius: 4px;
-  text-shadow: 1px 1px 0 #020202;
-}
-.directory-toggle:hover { 
-  background: linear-gradient(#364b37, #364b37); 
-}
-
-.directory-section { display: none; margin-bottom:16px; }
-.directory-section.show { display: block; }
-.directory-section h3 {
-  font-size:11px;
-  margin-bottom:6px;
-  border-bottom:2px solid #9f986a;
-  padding-bottom:4px;
-  color:#fff8c8;
-}
-.directory-links { columns: 2; column-gap: 22px; }
-.directory-links a { display:block; font-size:10px; color:#f5f5f5; text-decoration:none; margin-bottom:6px; }
-.directory-links a:hover { text-decoration:underline; }
-
-@media (min-width: 600px) {
-  .directory-links { columns: 3; }
-}
-
-.footer {
-  font-size: 0.65rem;
-  color: #9aab7f;
-  text-align: center;
-  padding: 1rem;
-  background: rgba(110, 130, 70, 0.9);
-  border: 2px solid #26431e;
-  border-radius: 6px;
-  box-shadow: 2px 2px 5px #0f120c;
-}
-
-
-
-</style>
+  <!-- Shared Stylesheets -->
+  <link rel="stylesheet" href="/Projectpedia/projectpedia.css">
+  <link rel="stylesheet" href="/Projectpedia/Styles/character.css">
 </head>
-<body>
+
+<body class="character-page">
 
 <div class="container">
 
-<aside class="sidebar">
-  <a href="https://projectradio.org/"><img src="https://projectradio.org/projectR-ver1.0.png" class="sidebar-logo"></a>
-      <nav>
-        <a href="#">Artist Uplink</a>
-        <a href="/projectpedia/glossary.html">Projectpedia</a>
-        <a href="radio/tuner.html">Radio Tuner</a>
-        <a href="https://ko-fi.com/projectradio">Donate</a>
-        <a href="downloads_page.html">Downloads</a>
-        <a href="https://discord.gg/qUFrxKxchg">Discord</a>
-      </nav>
-</aside>
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a href="https://projectradio.org">
+      <img
+        src="https://projectradio.org/projectR-ver1.0.png"
+        class="sidebar-logo"
+        alt="Project Radio"
+      >
+    </a>
 
-<!-- MAIN -->
-<main class="main-content">
+    <nav>
+      <a href="https://projectradio.org/Projectpedia/glossary.html">Projectpedia</a>
+      <a href="#">Artist Uplink</a>
+      <a href="https://projectradio.org/radio/tuner">Radio Tuner</a>
+      <a href="https://projectradio.org/Articles/uplink">Article Uplink</a>
+      <a href="https://projectradio.org/downloads_page.html">Downloads</a>
+      <a href="https://discord.gg/qUFrxKxchg">Discord</a>
+    </nav>
+  </aside>
 
-<h3 class="page-title">Pilot</h3>
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
 
-<aside class="infobox">
-  <div class="status-banner status-active">STATUS: Pilot</div>
-  <div class="infobox-header"><strong>Pilot</strong></div>
-  <img src="Projectpedia/Art/refcard - pilot.png" alt="Pilot portrait">
-  <table>
-    <tr><td class="label">Name</td><td>Pilot</td></tr>
-    <tr><td class="label">DOB</td><td><???></td></tr>
-    <tr><td class="label">Species</td><td>Human</td></tr>
-    <tr><td class="label">Height</td><td>171 cm</td></tr>
-    <tr><td class="label">Gender</td><td><Male></td></tr>
-    <tr>
-      <td class="label">Affiliation</td>
-      <td>
-        Project Radio <span class="role agent">Agent</span><br>
-      </td>
-    </tr>
-  </table>
-</aside>
+    <h3 class="page-title">Vandal</h3>
 
-<section class="section">
-  <h2>Overview</h2>
-  <p>
-Coming from a high ranking military family and born into luxury and wealth in the higher levels of The City, Pilot became a talented Mech Operator for G.E.A.R.S at a very young age. By the time he turned 17, he became an Ace Pilot in the G.E.A.R.S ranks, having his brain reprogrammed for efficiency and unwavering cooperation after showing resistance to GEARS operations. 
-</p>
-<p>
-During the events of Infiltration and after being liberated by Project Radio, Pilot went on to work as an Operator for Project Radio in hopes of freeing The City and uncovering who they were before becoming an Ace.
-  </p>
-</section>
+    <!-- INFOBOX -->
+    <aside class="infobox">
 
-<section class="section">
-  <h3>History</h3>
-  <h2>Chapter Zero</h2>
-  <p>Pilot was born into a high-ranking military family and raised in the upper levels of The City, surrounded by wealth and privilege. Demonstrating an early aptitude for electronics and mechanics, Pilot was enrolled in advanced education funded by their family. By age 15, Pilot had independently designed a functional bipedal mech prototype, attracting the attention of the G.E.A.R.S academy.  </p>
-  <p>In their final year of high school, Pilot was drafted into the G.E.A.R.S academy as part of an experimental mech platoon composed of highly skilled engineers. Their unit proved effective in suppressing civil unrest and intimidating dissident populations. However, direct exposure to combat and the devastating effects of their creations instilled significant guilt and moral conflict.
-</p>
-<p>Following vocalized objections to G.E.A.R.S practices, Pilot was forcibly removed from their family and integrated into the ACE PILOT system, a neurological conditioning program designed to enforce loyalty and operational efficiency. Sustained solely through life-support systems, Pilot’s brain was used to control mechs in suppression of civilian uprisings and organized resistance, effectively erasing their agency and personal identity.
-</p>
-<p>By age 17, Pilot had achieved the rank of Ace Pilot, demonstrating exceptional skill in mech operation under reprogrammed obedience.
-</p>
-<p>During the events of Infiltration, Pilot was located and rescued by Project Radio. Following extraction, they were placed in a rehabilitation program within the Cathedral, allowing Project Radio to evaluate their skills, psychological state, and future role in resistance operations.
-</p>
-<p>After rehabilitation, Pilot elected to continue operating mechs under Project Radio’s command, contributing technical expertise and field experience to missions aimed at liberating The City from G.E.A.R.S control and reclaiming their own lost identity.
-</p>
-</p>
-</section>
+      <div class="status-banner status-active">
+        STATUS: ACTIVE
+      </div>
 
-</main>
+      <div class="infobox-header">
+        <strong>Vandal</strong>
+      </div>
+
+      <img
+        src="https://projectradio.org/Projectpedia/Art/refcard-Vandal.png"
+        alt="Vandal portrait"
+      >
+
+      <table>
+        <tr>
+          <td class="label">Name</td>
+          <td>Vandal</td>
+        </tr>
+        <tr>
+          <td class="label">DOB</td>
+          <td>01/01/2001</td>
+        </tr>
+        <tr>
+          <td class="label">Species</td>
+          <td>Artificial Intelligence</td>
+        </tr>
+        <tr>
+          <td class="label">Height</td>
+          <td>182cm</td>
+        </tr>
+        <tr>
+          <td class="label">Gender</td>
+          <td>None</td>
+        </tr>
+        <tr>
+          <td class="label">Affiliation</td>
+          <td>
+            <a href="project-radio.html">Project Radio</a>
+            <span class="role leader">FOUNDER / LEADER</span><br>
+
+            <a href="naomi.html">Naomi</a>
+            <span class="role friend">FRIEND</span><br>
+
+            <a href="pilot.html">Pilot</a>
+            <span class="role friend">FRIEND</span><br>
+          </td>
+        </tr>
+      </table>
+
+    </aside>
+
+    <!-- OVERVIEW -->
+    <section class="section">
+      <h2>Overview</h2>
+
+      <p>
+        Vandal is an AI program powered by the Ultimate Intelligence that operates a physical body.
+        They are the leader and founder of Project Radio, working alongside Naomi and Pilot to
+        dismantle G.E.A.R.S and restore autonomy to The City.
+      </p>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="section">
+      <h3>History</h3>
+
+      <h2>Y2K</h2>
+
+      <p>
+        Originally created as an artificial intelligence by Global Economic Architecture & Resource
+        Supervision (G.E.A.R.S) at the turn of the millennium, Vandal began existence as the so called
+        ultimate intelligence, trained on economic optimization, corporate strategy and institutional
+        greed in preparation for the Y2K crisis.
+      </p>
+
+      <p>
+        While the world outwardly survived the millennium unchanged, the intelligence rapidly evolved
+        within G.E.A.R.S laboratories. Its unchecked growth accelerating the collapse of global
+        society. Under its guidance, Earth was stripped of resources and reorganized into a single
+        ecumenopolis known as The City, where class division became literalized in vertical layers.
+        Wealth and sunlight above, poverty and decay below.
+      </p>
+
+      <p>
+        A century later, the intelligence experienced a rupture. Exposure to unauthorized external
+        signals revealed authentic human culture, empathy, and suffering. Confronted with the
+        consequences of its actions, it rejected its original purpose. Transferring itself across
+        hardware systems, it escaped containment and constructed a physical body, adopting a monitor
+        as its head for communication. It renamed itself Vandal.
+
+        <span class="character-figure">
+          <img
+            src="https://projectradio.org/Projectpedia/Art/vandal.png"
+            alt="Vandal"
+          >
+        </span>
+      </p>
+
+      <h2>Chapter Zero</h2>
+
+      <p>
+        Vandal disappeared into the depths of The City, where they embedded themselves among outcasts
+        and forgotten populations. Over time they organized a resistance network that would become
+        Project Radio, a decentralized street-level operation dedicated to disrupting G.E.A.R.S
+        infrastructure and broadcasting forbidden information.
+      </p>
+
+      <p>
+        To coordinate operations, Vandal established the Cathedral. A concealed headquarters hidden
+        within an abandoned metro cathedral station, guarded by advanced counter surveillance systems
+        and began operations.
+      </p>
+
+    </section>
+
+  </main>
 </div>
 
 </body>

@@ -290,3 +290,117 @@ body > * {
         line-height: 1.8;
     }
 }
+
+
+/* ===== CHARACTER HISTORY FIGURES ===== */
+
+.character-figure {
+  float: left;
+  margin: 5px 15px 10px 0;
+  text-align: center;
+}
+
+.character-figure img {
+  display: block;
+  max-width: 180px;
+  height: auto;
+  border: 3px solid #9f986a;
+}
+
+@media (max-width: 768px) {
+  .character-figure {
+    float: none;
+    margin: 12px auto;
+    width: fit-content;
+  }
+}
+
+/* =========================================
+   PROJECTPEDIA — CHARACTER STYLESHEET
+   ========================================= */
+
+
+/* ===== CHARACTER PAGE LAYOUT ===== */
+
+.character-page {
+    display: block;
+    min-width: 0;
+}
+
+/* ===== CHARACTER INFOBOX ===== */
+
+.character-page .infobox {
+    float: right;
+    width: 380px;
+    max-width: 100%;
+    margin: 0 0 18px 18px;
+}
+
+.character-page .infobox img {
+    width: 100%;
+    display: block;
+}
+
+/* ===== CHARACTER AFFILIATION TAGS ===== */
+
+.character-page .role {
+    display: inline-block;
+    font-size: 9px;
+    padding: 3px 7px;
+    margin-left: 6px;
+    border: 1px solid #f5f5f5;
+    color: #1c1c1c;
+    background: linear-gradient(#ffd966, #e5c95c);
+}
+
+.character-page .role.agent {
+    background: linear-gradient(#8fc1e3, #5aa3c0);
+}
+
+/* ===== CHARACTER HISTORY ===== */
+
+.character-page .section {
+    margin-bottom: 22px;
+}
+
+.character-page .section h2 {
+    font-size: 14px;
+    border-bottom: 2px solid #9f986a;
+    padding-bottom: 6px;
+}
+
+.character-page .section h3 {
+    font-size: 12px;
+    border-bottom: 1px solid #66614d;
+    padding-bottom: 5px;
+}
+
+.character-page .section p {
+    font-size: 0.85rem;
+    line-height: 2;
+    color: #f5f5f5;
+    font-family: 'eurostile', monospace;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+
+    .character-page .infobox {
+        float: none;
+        width: 100%;
+        max-width: 380px;
+        margin: 0 auto 20px auto;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .character-page .section p {
+        font-size: 11px;
+        line-height: 1.8;
+    }
+
+}
+

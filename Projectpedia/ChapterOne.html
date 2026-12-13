@@ -1,357 +1,195 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Chapter Zero — Project Radio Wiki</title>
+<title>Chapter One — Project Radio Wiki</title>
 
 <!-- ===== EMBED / OG META ===== -->
-<meta property="og:title" content="Chapter Zero — Project Radio Wiki">
-<meta property="og:description" content="PLACEHOLDER">
+
+<meta property="og:title" content="Chapter One — Project Radio Wiki">
+<meta property="og:description" content="Following approximately one year of joint operations,
+        Vandal and Naomi begin their biggest job yet. A targeted
+        operation against Global Economic Architecture & Resource
+        Supervision's elite mech pilot program. The objective is
+        to locate and neutralize G.E.A.R.S's most effective mech
+        pilot that's been wreaking havoc on civilian uprisings.">
 <meta property="og:image" content="https://projectradio.org/Projectpedia/Art/pos-atc-2.png">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="projectradio.org">
-
+<meta property="og:site_name" content="Project Radio Wiki">
 
 <link rel="icon" type="image/x-icon" href="https://projectradio.org/rah.ico">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-
-<style>
-/* ===== BASE ===== */
-
-@font-face {
-  font-family: 'eurostile';
-  src: url('eurostile.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'eurostilebold';
-  src: url('Eurostile-Bold Regular.ttf') format('truetype');
-  font-weight: bold;
-  font-style: normal;
-}
-
-body {
-  margin: 0;
-  font-family: 'Press Start 2P', monospace;
-  color: #f5f5f5;
-  background: #1c1c1c;
-  position: relative;
-  min-height: 100vh;
-}
-
-body::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
-  background-size: 8px 8px;
-  opacity: 0.3;
-  pointer-events: none;
-  z-index: 0;
-}
-
-body::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.12;
-  pointer-events: none;
-  z-index: 0;
-}
-
-body > * {
-  position: relative;
-  z-index: 1;
-}
-
-.container {
-  display: flex;
-  min-height: 100vh;
-}
-
-/*/* ===== SIDEBAR (UNCHANGED STRUCTURE) ===== */
-.sidebar {
-  width: 220px;
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 100vh;
-  background:
-    url("https://projectradio.org/Projectpedia/Art/ppedianav.png") bottom center no-repeat,
-    linear-gradient(#8bbb8c, #8bbb8c);
-  background-size: contain, cover;
-  border-right: 5px solid #242e24;rgb(112, 150, 112)rgb(57, 78, 58)
-  box-shadow: 2px 0 8px rgba(0,0,0,0.2);
-}
-
-.sidebar nav {
-  display: flex;
-  flex-direction: column;
-}
-
-.sidebar nav a {
-  display: block;
-  padding: 0.8rem 1rem;
-  color: #f1f1ef;
-  text-decoration: none;
-  font-weight: 700;
-  border-bottom: 1px solid #242e24;
-  background: #8bbb8c;
-  text-shadow: 1.5px 1.5px 0 #080808;
-}
-
-.sidebar nav a:hover {
-  background: #242e24;
-}
-
-.sidebar-logo {
-  display: block;
-  max-width: 100%;
-  margin: 0 auto 0.5rem auto;
-  filter: grayscale(100%) brightness(0.85);
-}
-/* ===== MAIN ===== */
-.main-content {
-  width: calc(100% - 220px);
-  min-width: 0;
-  margin-left: 220px;
-  padding: 24px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.main-content > * {
-  width: 100%;
-  max-width: 900px;
-}
 
 
-/* XP Window */
-.xp-window {
-  background: rgba(50,50,50,0.85);
-  border: 2px solid #8bbb8c;
-  margin-bottom: 24px;
-}
+<!-- ===== STYLESHEETS ===== -->
 
-.xp-titlebar {
-  background: linear-gradient(#8bbb8c, #364b37);
-  padding:6px;
-  border-bottom:2px solid #364b37;
-  text-align:center;
-}
+<!-- GLOBAL PROJECTPEDIA STYLING -->
+<link rel="stylesheet" href="/Projectpedia/projectpedia.css">
 
-.title-text { font-size:13px; color:#fcfbf9; }
+<!-- CHAPTER-SPECIFIC STYLING -->
+<link rel="stylesheet" href="/Projectpedia/Styles/chapter.css">
 
-.xp-body { padding:14px; font-size:11px; line-height:1.9; color:#f0f0f0;  font-size: 0.75rem;
- }
-
-/* ===== CARD CAROUSEL ===== */
-.carousel-wrapper {
-  overflow: hidden;
-  padding: 16px 0;
-}
-
-.carousel-track {
-  display: flex;
-  width: max-content;
-  animation: scroll 15s linear infinite;
-  cursor: grab;
-}
-
-.carousel-track:active {
-  cursor: grabbing;
-}
-
-@keyframes scroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.carousel-inner {
-  display: flex;
-  gap: 16px;
-}
-
-.card {
-  flex: 0 0 140px;
-  min-width:140px;
-  height:200px;
-  border:2px solid #364b37;
-  border-radius:12px;
-  box-shadow:0 6px 16px rgba(0,0,0,0.5);
-  cursor:pointer;
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-end;
-  color:#fff;
-  text-decoration:none;
-  position:relative;
-  overflow:hidden;
-  transition: transform 0.2s;
-  background-size: cover;
-  background-position: center;
-  -webkit-user-drag: none;
-}
-
-.card img {
-  pointer-events: none;
-  -webkit-user-drag: none;
-}
-
-@media (min-width: 600px) {
-  .card {
-    flex: 0 0 180px;
-    min-width:180px;
-    height:260px;
-  }
-  .carousel-inner { gap: 20px; }
-}
-
-@media (min-width: 900px) {
-  .card {
-    flex: 0 0 200px;
-    min-width:200px;
-    height:280px;
-  }
-}
-
-.card:hover { transform: translateY(-8px) scale(1.05); }
-
-/* Overlay for readability */
-.card::before {
-  content:"";
-  position:absolute;
-  top:0; left:0;
-  width:100%; height:100%;
-  background: linear-gradient(to top, rgba(0,0,0,0.6) 40%, rgba(0,0,0,0) 100%);
-  z-index:0;
-}
-
-.card-info {
-  margin:12px;
-  text-align:center;
-  position:relative;
-  z-index:1;
-}
-
-.card-info strong { display:block; font-size:13px; margin-bottom:4px; color:#ffe680; }
-.card-info p { font-size:10px; margin:0; color:#e0e0e0; }
-
-/* ===== DIRECTORY TOGGLE ===== */
-.directory-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.directory-toggle {
-  background: linear-gradient(#8bbb8c, #364b37);
-  border: 2px solid #364b37;
-  padding: 8px 12px;
-  font-size: 9px;
-  font-family: 'Press Start 2P', monospace;
-  color: #ffffff;
-  cursor: pointer;
-  border-radius: 4px;
-  text-shadow: 1px 1px 0 #020202;
-}
-.directory-toggle:hover { 
-  background: linear-gradient(#364b37, #364b37); 
-}
-
-.directory-section { display: none; margin-bottom:16px; }
-.directory-section.show { display: block; }
-.directory-section h3 {
-  font-size:11px;
-  margin-bottom:6px;
-  border-bottom:2px solid #9f986a;
-  padding-bottom:4px;
-  color:#fff8c8;
-}
-.directory-links { columns: 2; column-gap: 22px; }
-.directory-links a { display:block; font-size:10px; color:#f5f5f5; text-decoration:none; margin-bottom:6px; }
-.directory-links a:hover { text-decoration:underline; }
-
-@media (min-width: 600px) {
-  .directory-links { columns: 3; }
-}
-
-.footer {
-  font-size: 0.65rem;
-  color: #9aab7f;
-  text-align: center;
-  padding: 1rem;
-  background: rgba(110, 130, 70, 0.9);
-  border: 2px solid #26431e;
-  border-radius: 6px;
-  box-shadow: 2px 2px 5px #0f120c;
-}
-
-
-
-</style>
 </head>
+
+
 <body>
 
 <div class="container">
 
+
+<!-- =========================================
+     SIDEBAR
+========================================= -->
+
 <aside class="sidebar">
-  <a href="https://projectradio.org/"><img src="https://projectradio.org/projectR-ver1.0.png" class="sidebar-logo"></a>
-      <nav>
+
+    <a href="https://projectradio.org/">
+        <img
+            src="https://projectradio.org/projectR-ver1.0.png"
+            class="sidebar-logo"
+            alt="Project Radio"
+        >
+    </a>
+
+    <nav>
         <a href="#">Artist Uplink</a>
-        <a href="/projectpedia/glossary.html">Projectpedia</a>
-        <a href="radio/tuner.html">Radio Tuner</a>
+        <a href="/Projectpedia/glossary.html">Projectpedia</a>
+        <a href="/radio/tuner.html">Radio Tuner</a>
         <a href="https://ko-fi.com/projectradio">Donate</a>
-        <a href="downloads_page.html">Downloads</a>
+        <a href="/downloads_page.html">Downloads</a>
         <a href="https://discord.gg/qUFrxKxchg">Discord</a>
-      </nav>
+    </nav>
+
 </aside>
 
-<!-- MAIN -->
+
+<!-- =========================================
+     MAIN CONTENT
+========================================= -->
+
 <main class="main-content">
 
-<h3 class="page-title">Chapter One</h3>
+
+<h1 class="page-title">Chapter One</h1>
+
+
+<!-- =========================================
+     INFOBOX
+========================================= -->
 
 <aside class="infobox">
-  <div class="status-banner status-active">STATUS: ONGOING</div>
-  <div class="infobox-header"><strong>Chapter One</strong></div>
-  <img src="https://projectradio.org/Projectpedia/Art/pos-atc-2.png" alt="PLACEHOLDER portrait">
-  <table>
-    <tr><td class="label">DATE</td><td>Began 2100 (-1B2K) End PLACEHOLDER (PLACEHOLDERA2K)</td></tr>
-  </table>
+
+    <div class="status-banner status-active">
+        STATUS: ONGOING
+    </div>
+
+    <div class="infobox-header">
+        <strong>Chapter One</strong>
+    </div>
+
+    <img
+        src="https://projectradio.org/Projectpedia/Art/pos-atc-2.png"
+        alt="Chapter One artwork"
+    >
+
+    <table>
+
+        <tr>
+            <td class="label">DATE</td>
+            <td>
+                Began 2100 (-1B2K)
+                End PLACEHOLDER (PLACEHOLDERA2K)
+            </td>
+        </tr>
+
+    </table>
+
 </aside>
 
+
+<!-- =========================================
+     INFILTRATION
+========================================= -->
+
 <section class="section">
-  <h2>INFILTRATION
-</h2>
-  <p>
-Following approximately one year of joint operations, Vandal and Naomi begin their biggest job yet. A targeted operation against Global Economic Architecture & Resource Supervision’s elite mech pilot program. The objective is to locate and neutralize G.E.A.R.S’s most effective mech pilot that's been wreaking havoc on civilian uprisings.
-  </p>
-  <p>Vandal and Naomi have established operational trust through repeated successful missions, but continue to struggle with ideological and moral incompatibilities. Vandal operates from a position of empathy and rehabilitation, believing in the possibility of reform even for individuals complicit in G.E.A.R.S’s systems. Naomi, by contrast, approaches all operations with a utilitarian mindset, prioritizing efficiency and finality regardless of collateral consequences.
-</p>
-<p>During the operation, the pair infiltrate a G.E.A.R.S facility and locate an individual designated Ace Pilot 03, restrained within a mech control apparatus and neurologically linked to corporate conditioning systems. Investigation reveals that the pilot is not a willing participant, but a young civilian forcibly sustained and psychologically reprogrammed to serve as a weapon.
-</p>
-<p>This discovery results in a direct conflict between Vandal and Naomi. Vandal advocates for extraction and rescue, viewing the pilot as another victim of G.E.A.R.S exploitation. Naomi argues that the pilot’s past actions warrant execution, both as retribution and as a preventative measure.
-</p>
-    <span style="float: left; margin-right: 15px; text-align: center;">
-      <img src="https://projectradio.org/Projectpedia/Art/PLACEHOLDER.png" alt="PLACEHOLDER" style="max-width: 180px; border: 3px solid #9f986a; display: block;">
-      <span style="font-size: 10px; color: #ffe680;">PLACEHOLDER</span>
-    </span>
-  </p>
-<p>Before the conflict can be resolved, the facility enters lockdown and security forces are deployed. With limited time remaining, Vandal overrides Naomi’s objections and forcibly disconnects Ace Pilot 03 from the system. When G.E.A.R.S personnel breach the facility wing, neither Project Radio nor Ace Pilot 03 are present.
-</p>
+
+    <h2>INFILTRATION</h2>
+
+    <p>
+        Following approximately one year of joint operations,
+        Vandal and Naomi begin their biggest job yet. A targeted
+        operation against Global Economic Architecture & Resource
+        Supervision's elite mech pilot program. The objective is
+        to locate and neutralize G.E.A.R.S's most effective mech
+        pilot that's been wreaking havoc on civilian uprisings.
+    </p>
+
+    <p>
+        Vandal and Naomi have established operational trust
+        through repeated successful missions, but continue to
+        struggle with ideological and moral incompatibilities.
+        Vandal operates from a position of empathy and
+        rehabilitation, believing in the possibility of reform
+        even for individuals complicit in G.E.A.R.S's systems.
+        Naomi, by contrast, approaches all operations with a
+        utilitarian mindset, prioritizing efficiency and finality
+        regardless of collateral consequences.
+    </p>
+
+    <p>
+        During the operation, the pair infiltrate a G.E.A.R.S
+        facility and locate an individual designated Ace Pilot 03,
+        restrained within a mech control apparatus and
+        neurologically linked to corporate conditioning systems.
+        Investigation reveals that the pilot is not a willing
+        participant, but a young civilian forcibly sustained
+        and psychologically reprogrammed to serve as a weapon.
+    </p>
+
+    <p>
+        This discovery results in a direct conflict between
+        Vandal and Naomi. Vandal advocates for extraction and
+        rescue, viewing the pilot as another victim of G.E.A.R.S
+        exploitation. Naomi argues that the pilot's past actions
+        warrant execution, both as retribution and as a
+        preventative measure.
+    </p>
+
+
+    <!-- ===== STORY IMAGE ===== -->
+
+    <figure style="float: left; margin: 0 15px 15px 0; text-align: center;">
+
+        <img
+            src="https://projectradio.org/Projectpedia/Art/PLACEHOLDER.png"
+            alt="PLACEHOLDER"
+            style="max-width: 180px; border: 3px solid #9f986a; display: block;"
+        >
+
+        <figcaption style="font-size: 10px; color: #ffe680;">
+            PLACEHOLDER
+        </figcaption>
+
+    </figure>
+
+
+    <p>
+        Before the conflict can be resolved, the facility enters
+        lockdown and security forces are deployed. With limited
+        time remaining, Vandal overrides Naomi's objections and
+        forcibly disconnects Ace Pilot 03 from the system. When
+        G.E.A.R.S personnel breach the facility wing, neither
+        Project Radio nor Ace Pilot 03 are present.
+    </p>
 
 </section>
 
+
 </main>
+
 </div>
 
 </body>
