@@ -257,3 +257,239 @@
     padding: 14px;
   }
 }
+
+
+/* =================================
+   PROJECTPEDIA — GROUP PAGE
+   ================================= */
+
+/* ===== GLOBAL ===== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #171a16;
+  color: #f0f0f0;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 220px;
+  height: 100vh;
+  padding: 20px;
+  background: #20251f;
+  border-right: 2px solid #8bbb8c;
+}
+
+.sidebar-logo {
+  display: block;
+  width: 100%;
+  max-width: 180px;
+  margin: 0 auto 25px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar nav a {
+  display: block;
+  padding: 10px;
+  color: #e5f0df;
+  background: #303b30;
+  border: 1px solid #526b50;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.sidebar nav a:hover {
+  background: #8bbb8c;
+  color: #151915;
+}
+
+/* ===== MAIN CONTENT ===== */
+
+.main-content {
+  width: calc(100% - 220px);
+  min-width: 0;
+  margin-left: 220px;
+  padding: 30px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.main-content > * {
+  width: 100%;
+  max-width: 900px;
+}
+
+.page-title {
+  color: #b7d8a9;
+  font-size: 28px;
+  border-bottom: 2px solid #8bbb8c;
+  padding-bottom: 12px;
+  margin-top: 0;
+}
+
+/* ===== INFOBOX ===== */
+
+.infobox {
+  float: right;
+  width: 280px;
+  max-width: 100%;
+  margin: 0 0 20px 24px;
+  padding: 12px;
+  background: #252b24;
+  border: 2px solid #8bbb8c;
+  font-size: 12px;
+}
+
+.infobox-header {
+  padding: 10px;
+  background: linear-gradient(#8bbb8c, #364b37);
+  color: white;
+  text-align: center;
+  font-size: 16px;
+}
+
+.infobox img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 10px 0;
+  border: 1px solid #526b50;
+}
+
+.infobox table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.infobox td {
+  padding: 8px 5px;
+  border-bottom: 1px solid #465343;
+  vertical-align: top;
+}
+
+.infobox .label {
+  width: 40%;
+  color: #b7d8a9;
+  font-weight: bold;
+}
+
+/* ===== STATUS ===== */
+
+.status-banner {
+  padding: 8px;
+  margin-bottom: 10px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 11px;
+}
+
+.status-active {
+  background: #364b37;
+  color: #b7f0a8;
+  border: 1px solid #8bbb8c;
+}
+
+/* ===== MEMBER ROLES ===== */
+
+.role {
+  display: inline-block;
+  margin: 3px;
+  padding: 3px 6px;
+  font-size: 9px;
+  font-weight: bold;
+  border-radius: 3px;
+}
+
+.role.friend {
+  background: #364b37;
+  color: #b7f0a8;
+}
+
+/* ===== SECTIONS ===== */
+
+.section {
+  margin-bottom: 24px;
+  padding: 18px;
+  background: rgba(50, 50, 50, 0.75);
+  border: 1px solid #526b50;
+  border-left: 4px solid #8bbb8c;
+  line-height: 1.8;
+  overflow: hidden;
+}
+
+.section h2 {
+  margin-top: 0;
+  padding-bottom: 8px;
+  color: #b7d8a9;
+  font-size: 19px;
+  border-bottom: 1px solid #526b50;
+}
+
+.section p {
+  font-size: 13px;
+  color: #e0e0e0;
+}
+
+/* ===== LINKS ===== */
+
+.main-content a {
+  color: #b7d8a9;
+}
+
+.main-content a:hover {
+  color: #fff8c8;
+}
+
+/* ===== MOBILE ===== */
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 2px solid #8bbb8c;
+  }
+
+  .sidebar nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .container {
+    flex-direction: column;
+  }
+
+  .main-content {
+    width: 100%;
+    margin-left: 0;
+    padding: 16px;
+  }
+
+  .infobox {
+    float: none;
+    width: 100%;
+    margin: 0 0 20px;
+  }
+}
