@@ -3,18 +3,14 @@
    PROJECTPEDIA — CHAPTER STYLESHEET
    ========================================= */
 
+/*
+   IMPORTANT:
+   Global page layout, sidebar, navigation,
+   background and infobox are controlled by
+   projectpedia.css.
 
-
-/* ===== CHAPTER MAIN LAYOUT ===== */
-
-.main-content {
-    display: block;
-    min-width: 0;
-}
-
-.main-content > * {
-    max-width: 100%;
-}
+   This stylesheet ONLY styles chapter elements.
+*/
 
 
 /* ===== XP WINDOW ===== */
@@ -24,6 +20,7 @@
     border: 3px solid #9f986a;
     margin-bottom: 24px;
     color: #f5f5f5;
+    font-family: 'eurostile', monospace;
 }
 
 .xp-titlebar {
@@ -86,20 +83,29 @@
     flex: 0 0 140px;
     min-width: 140px;
     height: 200px;
+
     border: 3px solid #9f986a;
     border-radius: 6px;
+
     box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+
     cursor: pointer;
+
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
+
     color: #fff;
     text-decoration: none;
+
     position: relative;
     overflow: hidden;
+
     transition: transform 0.2s;
+
     background-size: cover;
     background-position: center;
+
     -webkit-user-drag: none;
 }
 
@@ -118,16 +124,15 @@
 .card::before {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
+
     background: linear-gradient(
         to top,
-        rgba(0,0,0,0.8) 15%,
+        rgba(0,0,0,0.85) 10%,
         rgba(0,0,0,0.4) 55%,
         rgba(0,0,0,0) 100%
     );
+
     z-index: 0;
 }
 
@@ -140,10 +145,13 @@
 
 .card-info strong {
     display: block;
+
     font-family: 'Press Start 2P', monospace;
     font-size: 9px;
     line-height: 1.8;
+
     margin-bottom: 6px;
+
     color: #ffe680;
 }
 
@@ -151,31 +159,40 @@
     font-family: 'eurostile', monospace;
     font-size: 12px;
     line-height: 1.5;
+
     margin: 0;
+
     color: #e0e0e0;
 }
 
 
-/* ===== DIRECTORY TOGGLES ===== */
+/* ===== DIRECTORY BUTTONS ===== */
 
 .directory-buttons {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+
     gap: 8px;
     margin-bottom: 16px;
 }
 
 .directory-toggle {
     background: linear-gradient(#8bbb8c, #364b37);
+
     border: 2px solid #242e24;
+    border-radius: 4px;
+
     padding: 10px 12px;
+
+    font-family: 'Press Start 2P', monospace;
     font-size: 9px;
     line-height: 1.7;
-    font-family: 'Press Start 2P', monospace;
-    color: #ffffff;
+
+    color: #fff;
+
     cursor: pointer;
-    border-radius: 4px;
+
     text-shadow: 1px 1px 0 #020202;
 }
 
@@ -183,12 +200,20 @@
     background: linear-gradient(#364b37, #242e24);
 }
 
+
+/* ===== DIRECTORY SECTIONS ===== */
+
 .directory-section {
     display: none;
+
     margin-bottom: 22px;
-    background: rgba(43, 42, 35, 0.7);
     padding: 14px;
-    border: 2px solid #66614d;
+
+    background: rgba(43, 42, 35, 0.95);
+
+    border: 2px solid #9f986a;
+
+    color: #f5f5f5;
 }
 
 .directory-section.show {
@@ -199,9 +224,12 @@
     font-family: 'Press Start 2P', monospace;
     font-size: 11px;
     line-height: 1.8;
+
     margin-bottom: 12px;
+
     border-bottom: 2px solid #9f986a;
     padding-bottom: 8px;
+
     color: #ffe680;
 }
 
@@ -212,11 +240,14 @@
 
 .directory-links a {
     display: block;
+
     font-family: 'eurostile', monospace;
     font-size: 13px;
     line-height: 1.8;
+
     color: #f5f5f5;
     text-decoration: none;
+
     margin-bottom: 6px;
 }
 
@@ -226,19 +257,73 @@
 }
 
 
+/* ===== CHAPTER FIGURES ===== */
+
+.chapter-figure {
+    float: left;
+
+    margin: 5px 15px 10px 0;
+
+    text-align: center;
+}
+
+.chapter-figure img {
+    display: block;
+
+    max-width: 180px;
+    width: 100%;
+    height: auto;
+
+    border: 3px solid #9f986a;
+}
+
+.chapter-figure figcaption {
+    font-family: 'eurostile', monospace;
+    font-size: 12px;
+    line-height: 1.6;
+
+    color: #ffe680;
+
+    margin-top: 5px;
+}
+
+
+/* Clear chapter floats after each section */
+
+.section::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+
 /* ===== CHAPTER FOOTER ===== */
 
 .footer {
     font-family: 'eurostile', monospace;
     font-size: 12px;
     line-height: 1.8;
+
     color: #d8d5bd;
+
     text-align: center;
+
     padding: 1rem;
+
     background: rgba(43, 42, 35, 0.95);
+
     border: 2px solid #9f986a;
     border-radius: 6px;
+
     box-shadow: 2px 2px 5px #0f120c;
+}
+
+
+/* ===== CHAPTER STATUS ===== */
+
+.status-past {
+    background: linear-gradient(#686868, #3d3d3d);
+    color: #f5f5f5;
 }
 
 
@@ -273,9 +358,16 @@
 }
 
 
-/* ===== MOBILE TYPOGRAPHY ===== */
+/* ===== TABLET ===== */
 
 @media (max-width: 768px) {
+
+    .chapter-figure {
+        float: none;
+        margin: 12px auto;
+        width: fit-content;
+        max-width: 100%;
+    }
 
     .xp-body {
         padding: 14px;
@@ -292,6 +384,9 @@
     }
 
 }
+
+
+/* ===== MOBILE ===== */
 
 @media (max-width: 480px) {
 
@@ -335,99 +430,4 @@
         transition: none;
     }
 
-}
-
-
-/* ===== CHAPTER STORY IMAGES ===== */
-
-.chapter-figure {
-    float: left;
-    margin: 5px 15px 10px 0;
-    text-align: center;
-}
-
-.chapter-figure img {
-    max-width: 180px;
-    height: auto;
-    border: 3px solid #9f986a;
-    display: block;
-}
-
-.chapter-figure figcaption {
-    font-family: 'eurostile', monospace;
-    font-size: 12px;
-    line-height: 1.6;
-    color: #ffe680;
-    margin-top: 5px;
-}
-
-
-/* ===== MOBILE STORY IMAGES ===== */
-
-@media (max-width: 768px) {
-
-    .chapter-figure {
-        float: none;
-        margin: 12px auto;
-        width: fit-content;
-    }
-
-}
-
-
-/* ===== PAST STATUS ===== */
-
-.status-past {
-    background: linear-gradient(#686868, #3d3d3d);
-    color: #f5f5f5;
-}
-
-/* ===== CHAPTER SECTIONS ===== */
-
-.section {
-    display: block;
-    margin-bottom: 22px;
-    color: #f5f5f5;
-}
-
-.section h2 {
-    font-family: 'Press Start 2P', monospace;
-    font-size: 14px;
-    line-height: 1.8;
-    border-bottom: 2px solid #9f986a;
-    padding-bottom: 8px;
-    color: #ffe680;
-}
-
-.section p {
-    font-family: 'eurostile', monospace;
-    font-size: 0.85rem;
-    line-height: 2;
-    color: #f5f5f5;
-}
-
-/* ===== CHAPTER BACKGROUND ===== */
-
-html,
-body {
-    background-color: #1c1c1c;
-    color: #f5f5f5;
-}
-
-.container {
-    background: transparent;
-}
-
-.main-content {
-    background: transparent;
-}
-
-.status-past {
-    background: linear-gradient(#686868, #3d3d3d);
-    color: #f5f5f5;
-    font-family: 'Press Start 2P', monospace;
-    font-size: 10px;
-    padding: 6px;
-    text-align: center;
-    border-bottom: 3px solid #9f986a;
 }
