@@ -294,3 +294,669 @@
   background: linear-gradient(#686868, #3d3d3d);
   color: #f5f5f5;
 }
+
+
+/* =========================================
+   PROJECTPEDIA — SHARED WIKI STYLESHEET
+   ========================================= */
+
+/* ===== FONTS ===== */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+@font-face {
+    font-family: 'eurostile';
+    src: url('/Projectpedia/Art/eurostile.ttf') format('truetype');
+    font-weight: normal;
+}
+
+@font-face {
+    font-family: 'eurostilebold';
+    src: url('/Projectpedia/Art/Eurostile-Bold Regular.ttf') format('truetype');
+    font-weight: bold;
+}
+
+/* ===== BASE ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Press Start 2P', monospace;
+    color: #f5f5f5;
+    background: #1c1c1c;
+    position: relative;
+    min-height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle,
+        rgba(255,255,255,0.05) 1px,
+        transparent 1px
+    );
+    background-size: 8px 8px;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== PAGE LAYOUT ===== */
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+
+.sidebar {
+    width: 220px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    background:
+        url("/Projectpedia/Art/ppedianav.png") bottom center no-repeat,
+        linear-gradient(#8bbb8c, #8bbb8c);
+    background-size: contain, cover;
+    border-right: 5px solid #242e24;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar nav a {
+    display: block;
+    padding: 0.8rem 1rem;
+    color: #f1f1ef;
+    text-decoration: none;
+    font-weight: 700;
+    border-bottom: 1px solid #242e24;
+    background: #8bbb8c;
+    text-shadow: 1.5px 1.5px 0 #080808;
+}
+
+.sidebar nav a:hover {
+    background: #242e24;
+}
+
+.sidebar-logo {
+    display: block;
+    max-width: 100%;
+    margin: 0 auto 0.5rem auto;
+    filter: grayscale(100%) brightness(0.85);
+}
+
+/* ===== MAIN CONTENT ===== */
+
+.main-content {
+    flex: 1;
+    width: calc(100% - 220px);
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 24px;
+    position: relative;
+    left: 110px;
+}
+
+/* ===== PAGE HEADER ===== */
+
+.page-title {
+    font-size: 18px;
+    margin-bottom: 14px;
+    border-bottom: 3px solid #9f986a;
+    padding-bottom: 8px;
+}
+
+/* ===== INFOBOX ===== */
+
+.infobox {
+    float: right;
+    width: 380px;
+    max-width: 100%;
+    background: #2b2a23;
+    border: 3px solid #9f986a;
+    margin: 0 0 18px 18px;
+    font-size: 0.85rem;
+    color: #f5f5f5;
+    font-family: 'eurostile', monospace;
+}
+
+.status-banner {
+    text-align: center;
+    font-size: 10px;
+    padding: 6px;
+    border-bottom: 3px solid #9f986a;
+    font-family: 'Press Start 2P', monospace;
+}
+
+.status-active {
+    background: linear-gradient(#5a7c5a, #3a593a);
+    color: #f5f5f5;
+}
+
+.infobox-header {
+    background: linear-gradient(#44423c, #5a584e);
+    text-align: center;
+    padding: 10px;
+    border-bottom: 3px solid #9f986a;
+    font-size: 13px;
+    color: #ffe680;
+    font-family: 'Press Start 2P', monospace;
+}
+
+.infobox img {
+    width: 100%;
+    display: block;
+    border-bottom: 3px solid #9f986a;
+}
+
+.infobox table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.infobox td {
+    padding: 10px;
+    border-bottom: 1px solid #66614d;
+}
+
+.infobox td.label {
+    font-weight: bold;
+    width: 38%;
+    color: #ffe680;
+}
+
+/* ===== ROLE TAGS ===== */
+
+.role {
+    display: inline-block;
+    font-size: 9px;
+    padding: 3px 7px;
+    margin-left: 6px;
+    border: 1px solid #f5f5f5;
+    color: #1c1c1c;
+    background: linear-gradient(#ffd966, #e5c95c);
+}
+
+.role.leader {
+    background: linear-gradient(#f0e39a, #d6c96e);
+    font-weight: bold;
+}
+
+.role.friend {
+    background: linear-gradient(#8fc1e3, #5aa3c0);
+}
+
+/* ===== SECTIONS ===== */
+
+.section {
+    margin-bottom: 22px;
+}
+
+.section h2 {
+    font-size: 14px;
+    border-bottom: 2px solid #9f986a;
+    padding-bottom: 6px;
+}
+
+.section p {
+    font-size: 0.85rem;
+    line-height: 2;
+    color: #f5f5f5;
+    font-family: 'eurostile', monospace;
+}
+
+/* ===== MOBILE ===== */
+
+@media (max-width: 1400px) {
+    .main-content {
+        margin-left: 220px;
+        margin-right: 0;
+        left: 0;
+        width: calc(100% - 220px);
+        max-width: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 170px;
+    }
+
+    .main-content {
+        margin-left: 170px;
+        width: calc(100% - 170px);
+        padding: 14px;
+    }
+
+    .infobox {
+        float: none;
+        width: 100%;
+        margin: 0 0 20px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar {
+        width: 130px;
+    }
+
+    .sidebar nav a {
+        font-size: 8px;
+        padding: 0.7rem;
+    }
+
+    .main-content {
+        margin-left: 130px;
+        width: calc(100% - 130px);
+        padding: 10px;
+    }
+
+    .page-title {
+        font-size: 14px;
+    }
+
+    .section p {
+        font-size: 11px;
+        line-height: 1.8;
+    }
+}
+
+
+/* ===== CHARACTER HISTORY FIGURES ===== */
+
+.character-figure {
+  float: left;
+  margin: 5px 15px 10px 0;
+  text-align: center;
+}
+
+.character-figure img {
+  display: block;
+  max-width: 180px;
+  height: auto;
+  border: 3px solid #9f986a;
+}
+
+@media (max-width: 768px) {
+  .character-figure {
+    float: none;
+    margin: 12px auto;
+    width: fit-content;
+  }
+}
+
+/* =========================================
+   PROJECTPEDIA — CHARACTER STYLESHEET
+   ========================================= */
+
+
+/* ===== CHARACTER PAGE LAYOUT ===== */
+
+.character-page {
+    display: block;
+    min-width: 0;
+}
+
+/* ===== CHARACTER INFOBOX ===== */
+
+.character-page .infobox {
+    float: right;
+    width: 380px;
+    max-width: 100%;
+    margin: 0 0 18px 18px;
+}
+
+.character-page .infobox img {
+    width: 100%;
+    display: block;
+}
+
+/* ===== CHARACTER AFFILIATION TAGS ===== */
+
+.character-page .role {
+    display: inline-block;
+    font-size: 9px;
+    padding: 3px 7px;
+    margin-left: 6px;
+    border: 1px solid #f5f5f5;
+    color: #1c1c1c;
+    background: linear-gradient(#ffd966, #e5c95c);
+}
+
+.character-page .role.agent {
+    background: linear-gradient(#8fc1e3, #5aa3c0);
+}
+
+/* ===== CHARACTER HISTORY ===== */
+
+.character-page .section {
+    margin-bottom: 22px;
+}
+
+.character-page .section h2 {
+    font-size: 14px;
+    border-bottom: 2px solid #9f986a;
+    padding-bottom: 6px;
+}
+
+.character-page .section h3 {
+    font-size: 12px;
+    border-bottom: 1px solid #66614d;
+    padding-bottom: 5px;
+}
+
+.character-page .section p {
+    font-size: 0.85rem;
+    line-height: 2;
+    color: #f5f5f5;
+    font-family: 'eurostile', monospace;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+
+    .character-page .infobox {
+        float: none;
+        width: 100%;
+        max-width: 380px;
+        margin: 0 auto 20px auto;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .character-page .section p {
+        font-size: 11px;
+        line-height: 1.8;
+    }
+
+}
+
+
+/* =================================
+   PROJECTPEDIA — GROUP PAGE STYLES
+   ================================= */
+
+/* ===== MAIN CONTENT ===== */
+
+.main-content {
+  width: calc(100% - 220px);
+  min-width: 0;
+  margin-left: 220px;
+  padding: 24px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.main-content > * {
+  width: 100%;
+  max-width: 900px;
+}
+
+/* ===== XP WINDOW ===== */
+
+.xp-window {
+  background: rgba(50, 50, 50, 0.85);
+  border: 2px solid #8bbb8c;
+  margin-bottom: 24px;
+}
+
+.xp-titlebar {
+  background: linear-gradient(#8bbb8c, #364b37);
+  padding: 6px;
+  border-bottom: 2px solid #364b37;
+  text-align: center;
+}
+
+.title-text {
+  font-size: 13px;
+  color: #fcfbf9;
+}
+
+.xp-body {
+  padding: 14px;
+  font-size: 0.75rem;
+  line-height: 1.9;
+  color: #f0f0f0;
+}
+
+/* ===== CARD CAROUSEL ===== */
+
+.carousel-wrapper {
+  overflow: hidden;
+  padding: 16px 0;
+}
+
+.carousel-track {
+  display: flex;
+  width: max-content;
+  animation: scroll 15s linear infinite;
+  cursor: grab;
+}
+
+.carousel-track:active {
+  cursor: grabbing;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.carousel-inner {
+  display: flex;
+  gap: 16px;
+}
+
+.card {
+  flex: 0 0 140px;
+  min-width: 140px;
+  height: 200px;
+  border: 2px solid #364b37;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #fff;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s;
+  background-size: cover;
+  background-position: center;
+}
+
+.card img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.05);
+}
+
+/* Card overlay */
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.6) 40%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  z-index: 0;
+}
+
+.card-info {
+  margin: 12px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.card-info strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 4px;
+  color: #ffe680;
+}
+
+.card-info p {
+  font-size: 10px;
+  margin: 0;
+  color: #e0e0e0;
+}
+
+/* Carousel sizing */
+
+@media (min-width: 600px) {
+  .card {
+    flex: 0 0 180px;
+    min-width: 180px;
+    height: 260px;
+  }
+
+  .carousel-inner {
+    gap: 20px;
+  }
+}
+
+@media (min-width: 900px) {
+  .card {
+    flex: 0 0 200px;
+    min-width: 200px;
+    height: 280px;
+  }
+}
+
+/* ===== DIRECTORY TOGGLE ===== */
+
+.directory-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.directory-toggle {
+  background: linear-gradient(#8bbb8c, #364b37);
+  border: 2px solid #364b37;
+  padding: 8px 12px;
+  font-size: 9px;
+  font-family: 'Press Start 2P', monospace;
+  color: #ffffff;
+  cursor: pointer;
+  border-radius: 4px;
+  text-shadow: 1px 1px 0 #020202;
+}
+
+.directory-toggle:hover {
+  background: linear-gradient(#364b37, #364b37);
+}
+
+.directory-section {
+  display: none;
+  margin-bottom: 16px;
+}
+
+.directory-section.show {
+  display: block;
+}
+
+.directory-section h3 {
+  font-size: 11px;
+  margin-bottom: 6px;
+  border-bottom: 2px solid #9f986a;
+  padding-bottom: 4px;
+  color: #fff8c8;
+}
+
+.directory-links {
+  columns: 2;
+  column-gap: 22px;
+}
+
+.directory-links a {
+  display: block;
+  font-size: 10px;
+  color: #f5f5f5;
+  text-decoration: none;
+  margin-bottom: 6px;
+}
+
+.directory-links a:hover {
+  text-decoration: underline;
+}
+
+/* ===== FOOTER ===== */
+
+.footer {
+  font-size: 0.65rem;
+  color: #9aab7f;
+  text-align: center;
+  padding: 1rem;
+  background: rgba(110, 130, 70, 0.9);
+  border: 2px solid #26431e;
+  border-radius: 6px;
+  box-shadow: 2px 2px 5px #0f120c;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (min-width: 600px) {
+  .directory-links {
+    columns: 3;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    width: calc(100% - 220px);
+    margin-left: 220px;
+    padding: 14px;
+  }
+}
