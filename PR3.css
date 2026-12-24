@@ -263,7 +263,8 @@ body > * {
   border-image: url(/tests/uplinkBorder0.png) 30 stretch;
   align-items: flex-start;
   flex: 1 1 auto;
-  min-width: 320px;
+  width: 1132px;
+  height: 275px;
   border-radius:5px;
   overflow: hidden;
   position: relative;
@@ -334,9 +335,9 @@ body > * {
   }
 }
 
-#artist-uplink { background: rgba(204, 211, 158, 0.35); border-color: #7b9b47; color: #dce3b5; }
-#radio-uplink { background: rgba(208, 222, 240, 0.35); border-color:  #5a89b8; color: #dce3b5;  }
-#article-uplink { background: #f79ad856; color: #dce3b5; border-color: #ffa8e5b2;}
+#artist-uplink { background: rgba(204, 211, 158, 0.35); background-clip: padding-box; border-color: #7b9b47; color: #dce3b5; }
+#radio-uplink { background: rgba(208, 222, 240, 0.35); background-clip: padding-box; border-color:  #5a89b8; color: #dce3b5;  }
+#article-uplink { background: #f79ad856; background-clip: padding-box; color: #dce3b5; border-color: #ffa8e5b2;}
 
 .uplink-text p {
   margin: 0;
