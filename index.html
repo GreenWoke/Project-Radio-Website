@@ -65,14 +65,14 @@
       margin: 0 auto 0.5rem auto;
     }
 
-a {
-  text-decoration: none;
-  color: inherit;
-}
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
-a:hover {
-  color: inherit;
-}
+    a:hover {
+      color: inherit;
+    }
 
 
     .main-content {
@@ -135,80 +135,6 @@ a:hover {
 
     .xp-body { padding: 1rem 1.5rem; color: #dce3b5; }
 
-    .uplink-box {
-      display: flex;
-      gap: 1.5rem;
-      align-items: flex-start;
-      flex: 1 1 auto;
-      min-width: 320px;
-      border-radius: 10px;
-      overflow: hidden;
-      position: relative;
-      padding: 1.5rem;
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeSlideUp 0.8s ease forwards;
-      transition: transform 0.25s ease, box-shadow 0.3s ease;
-    }
-    .uplink-box:hover {
-      transform: scale(1.03);
-      box-shadow: 0 0 30px rgba(255,255,255,0.25);
-    }
-    .uplink-box .profile-image {
-      flex: 0 0 auto;
-      width: 150px;
-      height: 150px;
-      border-radius: 12px;
-      border: 2px solid #3e4f22;
-      transition: all 0.3s ease;
-      object-fit: cover;
-      box-shadow: 0 0 25px #8bc34a;
-    }
-    .uplink-box .profile-image:hover {
-      transform: scale(1.1);
-    }
-    .uplink-text {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      text-shadow: 1px 1px 1px black;      
-    }
-    .uplink-text h2 {
-      font-size: 1.1rem;
-      margin-bottom: 0.6rem;
-      border-bottom: 2px solid currentColor;
-      padding-bottom: 0.4rem;
-      letter-spacing: 1px;
-      transition: all 0.3s ease;
-      text-shadow: 1px 3px 1px black;      
-    }
-
-    .uplink-text p {
-      margin: 0;
-      font-size: 0.9rem;
-      line-height: 1.5;
-    }
-
-    .artist-uplink { background: rgba(204, 211, 158, 0.35); border: 3px solid #3e4f22; color: #dce3b5; animation-delay: 0.2s; }
-    .radio-uplink { background: rgba(208, 222, 240, 0.35); border: 3px solid #2c4e70; color: #dce3b5; animation-delay: 0.4s; }
-    .article-uplink { background: #8bbb8c56; border: 3px solid #8bbb8c; color: #dce3b5; animation-delay: 0.6s; }
-
-    .footer {
-      margin-top: 2rem;
-      padding: 1rem;
-      text-align: center;
-      border-top: 2px solid #333;
-      font-size: 0.8rem;
-      color: #9fae85;
-      background: rgba(30, 35, 20, 0.8);
-      text-shadow: 0 0 5px #0d0e0a;
-      animation: fadeSlideUp 0.8s ease forwards;
-      animation-delay: 0.8s;
-      opacity: 0;
-      transform: translateY(20px);
-    }
-
     @keyframes fadeSlideUp {
       0% { opacity: 0; transform: translateY(20px); }
       100% { opacity: 1; transform: translateY(0); }
@@ -221,7 +147,7 @@ a:hover {
       width: 260px;
       background: rgba(255, 255, 255, 0.856);
       border: 3px solid #3e4f22;
-  border-radius: 20px 20px 0 0; 
+      border-radius: 20px 20px 0 0; 
       box-shadow: 0 0 20px rgba(0,0,0,0.6);
       font-family: 'Press Start 2P', monospace;
       color: black;
@@ -307,72 +233,72 @@ a:hover {
       animation: blinkCursor 0.8s step-end infinite;
     }
 
-    /* --- TERMINAL --- */
-.terminal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.85);
-  display: none;
-  z-index: 9998;
-}
+        /* --- TERMINAL --- */
+    .terminal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      display: none;
+      z-index: 9998;
+    }
 
-.terminal-window {
-  width: 80%;
-  max-width: 800px;
-  margin: 5vh auto;
-}
+    .terminal-window {
+      width: 80%;
+      max-width: 800px;
+      margin: 5vh auto;
+    }
 
-.terminal-body {
-  background: rgba(10, 15, 5, 0.95);
-  color: #cddc39;
-  padding: 1rem;
-  font-size: 0.75rem;
-  height: 60vh;
-  display: flex;
-  flex-direction: column;
-  font-family: 'Press Start 2P', monospace;
-}
+    .terminal-body {
+      background: rgba(10, 15, 5, 0.95);
+      color: #cddc39;
+      padding: 1rem;
+      font-size: 0.75rem;
+      height: 60vh;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Press Start 2P', monospace;
+    }
 
-#terminalOutput {
-  flex: 1;
-  overflow-y: auto;
-}
+    #terminalOutput {
+      flex: 1;
+      overflow-y: auto;
+    }
 
-#terminalOutput p {
-  margin: 0 0 0.5rem 0;
-}
+    #terminalOutput p {
+      margin: 0 0 0.5rem 0;
+    }
 
-.terminal-input-line {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  border-top: 2px solid #3e4f22;
-  padding-top: 0.5rem;
-}
+    .terminal-input-line {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      border-top: 2px solid #3e4f22;
+      padding-top: 0.5rem;
+    }
 
-#terminalInput {
-  background: black;
-  border: none;
-  color: #cddc39;
-  outline: none;
-  flex: 1;
-  font-family: inherit;
-  font-size: 0.75rem;
-}
+    #terminalInput {
+      background: black;
+      border: none;
+      color: #cddc39;
+      outline: none;
+      flex: 1;
+      font-family: inherit;
+      font-size: 0.75rem;
+    }
 
-.cmd {
-  color: #8bc34a;
-}
+    .cmd {
+      color: #8bc34a;
+    }
 
-/* --- NO TERMINAL ON MOBILE --- */
-@media (max-width: 768px) {
-  .terminal-overlay {
-    display: none !important;
-  }
-}
+    /* --- NO TERMINAL ON MOBILE --- */
+    @media (max-width: 768px) {
+      .terminal-overlay {
+        display: none !important;
+      }
+    }
 
     /* --- MOBILE PHONE MOMENT --- */
-    @media (max-width: 768px) {
+    /*@media (max-width: 768px) {
       body { cursor: default; }
       .container { flex-direction: column; margin: 0; }
       .sidebar { display: none; }
@@ -387,8 +313,10 @@ a:hover {
       .uplink-text p { font-size: 0.8rem; }
       .footer { font-size: 0.7rem; padding: 0.5rem; }
       .cursor-dot, .cursor-trail { display: none; }
-    }
+    }*/
   </style>
+<!--This inline style keeps on arguing with the CSS, no good-->
+
 </head>
 
 <body>
@@ -441,18 +369,18 @@ a:hover {
       </section>
       
 
-<div class="uplink-box artist-uplink">
-  <a href="#" style="text-decoration:none!important;">
-    <img class="profile-image" src="artists/uplinklogo.png" alt="Artist">
-    <div class="uplink-text">
-      <h2>Artist Uplink</h2>
-      <p>The Artist Uplink is currently offline... Coming soon.</p>
-                  </a>
-    </div>
-</div>
+      <div class="uplink-box" id="artist-uplink">
+        <a href="#" style="text-decoration:none!important;">
+          <img class="profile-image" src="artists/uplinklogo.png" alt="Artist">
+          <div class="uplink-text">
+            <h2>Artist Uplink</h2>
+            <p>The Artist Uplink is currently offline... Coming soon.</p>
+                        </a>
+          </div>
+      </div>
 
 
-      <div class="uplink-box radio-uplink" id="radioBox">
+      <div class="uplink-box" id="radio-uplink">
         <a href="radio/tuner.html">
           <img class="profile-image" src="radio/radio%20logo.png" alt="Radio">
         <div class="uplink-text">
@@ -463,7 +391,7 @@ a:hover {
         </div>
       </div>
 
-      <div class="uplink-box article-uplink">
+      <div class="uplink-box" id="article-uplink">
         <a href="Projectpedia/glossary.html">
           <img class="profile-image" src="Articles/article.png" alt="Article">
         <div class="uplink-text">
@@ -489,7 +417,7 @@ a:hover {
   <audio id="radioStatic" src="https://www.soundjay.com/button/beep-07.wav" preload="auto"></audio>
 
   <!-- DISCORD POPUP (FIXED) -->
-  <div id="discordPopup" class="discord-popup">
+  <!--<div id="discordPopup" class="discord-popup">
     <div class="popup-header">
       <img src="prlogo3.png" class="popup-icon">
       <span class="popup-title">MESSAGE</span>
@@ -507,7 +435,7 @@ a:hover {
     </div>
 
     <div class="popup-tail"></div>
-  </div>
+  </div>-->
 
 
 
@@ -645,6 +573,32 @@ a:hover {
 
   </script>
 </body>
+
+<!--wiggly hover effect pulled from the Borderworld site-->
+<svg>
+  <defs>
+    <filter id="dancingstroke0">
+      <feTurbulence id="turbulence" baseFrequency="0.02" numOctaves="3" seed="0"/>
+      <feDisplacementMap id="displacement" in="SourceGraphic" in2="noise" scale="7" />
+    </filter>
+    <filter id="dancingstroke1">
+      <feTurbulence id="turbulence" baseFrequency="0.03" numOctaves="3" seed="1"/>
+      <feDisplacementMap id="displacement" in="SourceGraphic" in2="noise" scale="5" />
+    </filter>
+    <filter id="dancingstroke2">
+      <feTurbulence id="turbulence" baseFrequency="0.02" numOctaves="3" seed="2"/>
+      <feDisplacementMap id="displacement" in="SourceGraphic" in2="noise" scale="10" />
+    </filter>
+    <filter id="dancingstroke3">
+      <feTurbulence id="turbulence" baseFrequency="0.04" numOctaves="3" seed="3"/>
+      <feDisplacementMap id="displacement" in="SourceGraphic" in2="noise" scale="5" />
+    </filter>
+    <filter id="dancingstroke4">
+      <feTurbulence id="turbulence" baseFrequency="0.02" numOctaves="3" seed="4"/>
+      <feDisplacementMap id="displacement" in="SourceGraphic" in2="noise" scale="10" />
+    </filter>
+  </defs>
+</svg>
 
 <!-- Mirrored from projectradio.org/ by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 28 Jul 2026 08:50:06 GMT -->
 </html>
