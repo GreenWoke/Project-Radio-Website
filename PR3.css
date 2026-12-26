@@ -277,7 +277,7 @@ body > * {
 }
 .uplink-box:hover {
   transform: scale(1.03);
-  box-shadow: 0 0 30px rgba(255,255,255,0.25);
+  
 }
 .uplink-box .profile-image {
   flex: 0 0 auto;
@@ -291,6 +291,7 @@ body > * {
 }
 .uplink-box .profile-image:hover {
   transform: scale(1.1);
+  animation: wiggle .3s linear infinite;
 }
 .uplink-text {
   flex: 1;
@@ -555,4 +556,13 @@ mark {
     padding: 0.5rem;
   }
   
+}
+
+/*wiggly hover effect pulled from the Borderworld site*/
+@keyframes wiggle{
+  0% {filter: url("#dancingstroke0");}
+  25% {filter: url("#dancingstroke1");}
+  50% {filter: url("#dancingstroke2");}
+  75% {filter: url("#dancingstroke3");}
+  100% {filter: url("#dancingstroke4");}
 }
