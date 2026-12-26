@@ -80,6 +80,7 @@ body > * {
 }
 
 .sidebar nav a:hover {
+  animation: flicker 1s infinite;
   background: rgba(100, 130, 30, 0.3);
   color: #cdd7b0;
 }
@@ -90,7 +91,6 @@ body > * {
   height: auto;
   margin: 0 auto 0.5rem auto;
 }
-
 .main-content {
   margin-left: 220px;
   flex: 1;
