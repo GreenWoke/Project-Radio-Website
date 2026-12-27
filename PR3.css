@@ -336,9 +336,9 @@ body > * {
   }
 }
 
-#artist-uplink { background: rgba(204, 211, 158, 0.35); background-clip: padding-box; border-image: url(/tests/uplinkBorder3.png) 30 stretch; color: #dce3b5; }
-#radio-uplink { background: rgba(208, 222, 240, 0.35); background-clip: padding-box; border-image: url(/tests/uplinkBorder2.png) 30 stretch; color: #dce3b5;  }
-#article-uplink { background: #f79ad856; background-clip: padding-box; color: #dce3b5; border-image: url(/tests/uplinkBorder1.png) 30 stretch;}
+#artist-uplink { background: rgba(204, 211, 158, 0.35); background-clip: padding-box; border-image: url(./tests/uplinkBorder3.png) 30 stretch; color: #dce3b5; }
+#radio-uplink { background: rgba(208, 222, 240, 0.35); background-clip: padding-box; border-image: url(./tests/uplinkBorder2.png) 30 stretch; color: #dce3b5;  }
+#article-uplink { background: #f79ad856; background-clip: padding-box; color: #dce3b5; border-image: url(./tests/uplinkBorder1.png) 30 stretch;}
 
 .uplink-text p {
   margin: 0;
